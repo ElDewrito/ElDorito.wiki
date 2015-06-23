@@ -219,6 +219,8 @@ else
     someOtherAction();
     wew = "lad";
 }
+```
+And other variants, if you mix single-line and multi-line statements nested inside each other it's recommended you do some testing to make sure each statement acts as you expect it.
 
 ### Preprocessor Constants
 The usage of preprocessor constants/macros should be minimized, in general try and only use the preprocessor for conditional things, like "#IF _DEBUG" and such.
