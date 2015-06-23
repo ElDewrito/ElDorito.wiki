@@ -15,8 +15,10 @@ This guide is loosely based on OpenMW's code style (at https://wiki.openmw.org/i
   * [Classes](#classes)
   * [Methods](#methods)
   * [Commenting](#commenting)
+  * [Single line blocks](#single-line-blocks)
   * [Preprocessor Constants](#preprocessor-constants)
   * [Global Variables](#global-variables)
+  * [Gotos](#gotos)
 
 ## Naming Conventions
 In general things should be capitalized properly, eg. CommandMap.cpp, Utils::Strings::Base64Decode, etc.  
@@ -73,7 +75,6 @@ Headers that are from third-party code should be included here, headers from dif
 ```
 #include <rapidjson/writer.h>
 #include <rapidjson/stringbuffer.h>
-
 #include <openssl/rsa.h>
 #include <openssl/sha.h>
 ```
@@ -187,8 +188,43 @@ If you do something confusing in your code maybe then write a small note explain
 
 Also when you finish writing a new method perhaps look back over your code from a newcomer (to the project, not a programming novice) perspective. We want to try and aim for our code to be readable, to help encourage others to contribute to it. If your code is using a lot of project specific things, that only others in the project would understand, you should probably write a small note explaining it.
 
+### Single line blocks
+If you have a block of code inside curly braces you should omit the curly braces, for most statements like ifs/whiles/fors it should work fine and helps not only reduce the number of lines in the code but also makes it look a bit neater.
+Eg. instead of
+```
+if(someCondition)
+{
+    someAction();
+}
+```
+Do instead:
+```
+if(someCondition)
+    someAction();
+```
+
+This can also work with elses in if statements too, the following should compile fine:
+```
+if(someCondition)
+    someAction();
+else
+    someOtherAction();
+```
+As should:
+```
+if(someCondition)
+    someAction();
+else
+{
+    someOtherAction();
+    wew = "lad";
+}
+
 ### Preprocessor Constants
 The usage of preprocessor constants/macros should be minimized, in general try and only use the preprocessor for conditional things, like "#IF _DEBUG" and such.
 
 ### Global Variables
 Shame on you!
+
+### Gotos
+Get out.
